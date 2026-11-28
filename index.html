@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East of the City Carsales | Test drive details</title>
+<style>
+:root{--bg:#f3f5f7;--panel:#fff;--ink:#14212b;--mute:#5b6b78;--line:#cfd8df;--accent:#10263d;--accent-ink:#fff;--err:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#10171d;--panel:#18222b;--ink:#e8eef2;--mute:#9db0be;--line:#2f3f4b;--accent:#f5a24a;--accent-ink:#1a1006;--err:#ff8a80}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.logo{display:block;width:300px;max-width:100%;height:auto;margin:8px 0 16px}
+.stamp{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:0 0 16px;color:var(--mute);font-size:.95rem}
+.stamp b{color:var(--ink)}
+h1{font-size:1.6rem;line-height:1.2;margin:8px 0 4px}
+.lead{color:var(--mute);margin:0 0 20px}
+fieldset{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:16px;margin:0 0 16px}
+legend{font-weight:600;padding:0 6px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+label:first-of-type{margin-top:0}
+input[type=text],input[type=date],input[type=tel],input[type=time]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px 10px}
+input:focus,button:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.hint{font-size:.85rem;color:var(--mute);margin:4px 0 0}
+.file{display:block;border:2px dashed var(--line);border-radius:6px;padding:14px;text-align:center;cursor:pointer;margin:0}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file:focus-within{outline:3px solid var(--accent)}
+.file img{display:block;max-width:100%;max-height:160px;margin:10px auto 0;border-radius:4px}
+canvas{width:100%;height:160px;background:#fff;border:1px solid var(--line);border-radius:4px;touch-action:none;display:block}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+button{font:inherit;cursor:pointer;border-radius:4px;padding:10px 16px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.go{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-bottom:4px solid #f08a1c;font-weight:600;padding:14px}
+.go:disabled{opacity:.6}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.consent input{margin-top:5px;width:20px;height:20px;flex:none}
+#msg,#fmsg{color:var(--err);min-height:1.4em;margin:10px 0 0;font-weight:500}
+#done,#fdone{display:none;text-align:center;padding:40px 0}
+#fin{display:none}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:16px;margin:0 0 16px}
+.q{margin:0 0 22px}.qt{display:block;font-weight:600;margin:0 0 8px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-block;margin:0;font-weight:500}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:block;padding:11px 18px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}
+.chip input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:1px}
+.alt{width:100%;border:2px solid var(--accent);color:var(--accent);font-weight:600;padding:12px}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NTUgMTQyIiB3aWR0aD0iODU1IiBoZWlnaHQ9IjE0MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFYXN0IG9mIHRoZSBDaXR5IENhcnNhbGVzIj4KPHRpdGxlPkVhc3Qgb2YgdGhlIENpdHkgQ2Fyc2FsZXM8L3RpdGxlPgoKPGRlZnM+PGNsaXBQYXRoIGlkPSJza3kiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMzAiIGhlaWdodD0iMTA0Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNza3kpIj4KICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIxMDQiIHI9IjYyIiBmaWxsPSIjZjA4YTFjIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iMTA0IiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii41NSIvPgo8L2c+CjxnIGZpbGw9IiMxMDI2M2QiPgogIDxyZWN0IHg9IjgiIHk9IjU4IiB3aWR0aD0iMjIiIGhlaWdodD0iNDYiLz4KICA8cmVjdCB4PSIzNCIgeT0iMzQiIHdpZHRoPSIyMCIgaGVpZ2h0PSI3MCIvPgogIDxyZWN0IHg9IjU4IiB5PSI1MiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjUyIi8+CiAgPHJlY3QgeD0iODYiIHk9IjIwIiB3aWR0aD0iMTgiIGhlaWdodD0iODQiLz4KICA8cmVjdCB4PSIxMDgiIHk9IjY0IiB3aWR0aD0iMTYiIGhlaWdodD0iNDAiLz4KPC9nPgo8ZyBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOSI+CiAgPHJlY3QgeD0iMzkiIHk9IjQyIiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+PHJlY3QgeD0iNDYiIHk9IjQyIiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+CiAgPHJlY3QgeD0iMzkiIHk9IjU0IiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+PHJlY3QgeD0iNDYiIHk9IjU0IiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+CiAgPHJlY3QgeD0iOTEiIHk9IjI4IiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+PHJlY3QgeD0iOTciIHk9IjI4IiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+CiAgPHJlY3QgeD0iOTEiIHk9IjQwIiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+PHJlY3QgeD0iOTciIHk9IjQwIiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+CiAgPHJlY3QgeD0iOTEiIHk9IjUyIiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+PHJlY3QgeD0iOTciIHk9IjUyIiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+CjwvZz4KPHJlY3QgeD0iMCIgeT0iMTA0IiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSIjMTAyNjNkIi8+CjxnPgogIDxwYXRoIGQ9Ik0xNDYgMTAwIEwxNDYgOTMgUTE0NiA4OSAxNTIgODggTDE2NSA4NiBMMTc0IDc2IFExNzYgNzQgMTgwIDc0IEwxOTggNzQgUTIwMiA3NCAyMDQgNzcgTDIxMSA4NyBRMjIwIDg5IDIyMCA5NSBMMjIwIDEwMCBaIiBmaWxsPSIjMTAyNjNkIi8+CiAgPHBhdGggZD0iTTE3MCA4NCBMMTc3IDc4IEwxODYgNzggTDE4NiA4NCBaIE0xOTEgNzggTDE5OCA3OCBMMjA0IDg0IEwxOTEgODQgWiIgZmlsbD0iI2YwOGExYyIvPgogIDxjaXJjbGUgY3g9IjE2NSIgY3k9IjEwMSIgcj0iOC41IiBmaWxsPSIjMTAyNjNkIiBzdHJva2U9IiNmMDhhMWMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGNpcmNsZSBjeD0iMjAyIiBjeT0iMTAxIiByPSI4LjUiIGZpbGw9IiMxMDI2M2QiIHN0cm9rZT0iI2YwOGExYyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8Y2lyY2xlIGN4PSIxNjUiIGN5PSIxMDEiIHI9IjMiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDIiIGN5PSIxMDEiIHI9IjMiIGZpbGw9IiNmZmYiLz4KPC9nPgoKPHBhdGggZD0iTTI1Mi41IDc4LjBIMjg4LjU2MjVWNjcuMEgyNjUuNVY2MC4wNjI1SDI4Ni43ODEyNVY0OS40Mzc1SDI2NS41VjQyLjQzNzVIMjg4LjU2MjVWMzEuNDM3NUgyNTIuNVpNMjkxLjQzNzUgNzguMEgzMDUuNjU2MjVMMzA3LjkzNzUgNzAuMzQzNzVIMzIzLjVMMzI1LjcxODc1IDc4LjBIMzQwLjM0Mzc1TDMyNC41NjI1IDMxLjQzNzVIMzA3LjA2MjVaTTMxMC45Mzc1IDYwLjM0Mzc1IDMxMS4wNjI1IDU5LjkzNzVDMzEyLjc1IDU0LjMxMjUgMzE0LjMxMjUgNDguODc1IDMxNS44NDM3NSA0My4yMTg3NUMzMTcuMzQzNzUgNDguODc1IDMxOC44NzUgNTQuMzEyNSAzMjAuNSA1OS45Mzc1TDMyMC42MjUgNjAuMzQzNzVaTTM2My4zNDM3NSA3OC43NUMzNzUuOTY4NzUgNzguNzUgMzgzLjE4NzUgNzMuMTg3NSAzODMuMTg3NSA2My40Mzc1QzM4My4xODc1IDU2LjAgMzc4LjY1NjI1IDUxLjg3NSAzNjcuOTY4NzUgNDkuOTA2MjVMMzY0LjIxODc1IDQ5LjIxODc1QzM1OS4zNzUgNDguMzQzNzUgMzU3LjI4MTI1IDQ3LjE1NjI1IDM1Ny4yODEyNSA0NC45Mzc1QzM1Ny4yODEyNSA0Mi41OTM3NSAzNTkuODQzNzUgNDAuOTM3NSAzNjMuNSA0MC45Mzc1QzM2Ny4zNzUgNDAuOTM3NSAzNjkuOTY4NzUgNDIuOTM3NSAzNzAuMjgxMjUgNDYuMTg3NUgzODIuMjE4NzVDMzgxLjkwNjI1IDM2LjQzNzUgMzc0Ljg3NSAzMC42ODc1IDM2My4yNSAzMC42ODc1QzM1MS45Mzc1IDMwLjY4NzUgMzQ0LjIxODc1IDM2LjcxODc1IDM0NC4yMTg3NSA0NS41NjI1QzM0NC4yMTg3NSA1Mi40Njg3NSAzNDkuMDkzNzUgNTcuMjUgMzU4LjA5Mzc1IDU4Ljk2ODc1TDM2Mi43MTg3NSA1OS44NDM3NUMzNjcuOTY4NzUgNjAuODQzNzUgMzcwLjM0Mzc1IDYyLjE1NjI1IDM3MC4zNDM3NSA2NC40MDYyNUMzNzAuMzQzNzUgNjYuODQzNzUgMzY3LjU5Mzc1IDY4LjUgMzYzLjUgNjguNUMzNTguNzgxMjUgNjguNSAzNTUuODEyNSA2Ni4yODEyNSAzNTUuNjI1IDYyLjVIMzQzLjM0Mzc1QzM0My4zNDM3NSA3Mi45Njg3NSAzNTAuNDM3NSA3OC43NSAzNjMuMzQzNzUgNzguNzVaTTM4Ny40Mzc1IDQyLjQzNzVINDAwLjY4NzVWNzguMEg0MTMuNjg3NVY0Mi40Mzc1SDQyNi45Mzc1VjMxLjQzNzVIMzg3LjQzNzVaTTQ2NS44MTI1IDc4Ljc1QzQ3OC40Njg3NSA3OC43NSA0ODguNDM3NSA3MC4yODEyNSA0ODguNDM3NSA1NC43NUM0ODguNDM3NSAzOS4xODc1IDQ3OC40Njg3NSAzMC42ODc1IDQ2NS44MTI1IDMwLjY4NzVDNDUzLjA5Mzc1IDMwLjY4NzUgNDQzLjE4NzUgMzkuMTg3NSA0NDMuMTg3NSA1NC43NUM0NDMuMTg3NSA3MC4xODc1IDQ1My4wOTM3NSA3OC43NSA0NjUuODEyNSA3OC43NVpNNDY1LjgxMjUgNjcuNUM0NTkuNzE4NzUgNjcuNSA0NTYuMzEyNSA2Mi43ODEyNSA0NTYuMzEyNSA1NC43NUM0NTYuMzEyNSA0Ni42ODc1IDQ1OS43MTg3NSA0MS45Mzc1IDQ2NS44MTI1IDQxLjkzNzVDNDcxLjkzNzUgNDEuOTM3NSA0NzUuMzEyNSA0Ni42ODc1IDQ3NS4zMTI1IDU0Ljc1QzQ3NS4zMTI1IDYyLjc4MTI1IDQ3MS45Mzc1IDY3LjUgNDY1LjgxMjUgNjcuNVpNNDkzLjE4NzUgNzguMEg1MDYuMTg3NVY2MS4yNUg1MjYuOTA2MjVWNTAuNjg3NUg1MDYuMTg3NVY0Mi40Mzc1SDUyOC4xNTYyNVYzMS40Mzc1SDQ5My4xODc1Wk01NDQuNDA2MjUgNDIuNDM3NUg1NTcuNjU2MjVWNzguMEg1NzAuNjU2MjVWNDIuNDM3NUg1ODMuOTA2MjVWMzEuNDM3NUg1NDQuNDA2MjVaTTU4OC42NTYyNSA3OC4wSDYwMS42NTYyNVY1OS44NDM3NUg2MTcuMTU2MjVWNzguMEg2MzAuMTU2MjVWMzEuNDM3NUg2MTcuMTU2MjVWNDguODQzNzVINjAxLjY1NjI1VjMxLjQzNzVINTg4LjY1NjI1Wk02MzYuMTU2MjUgNzguMEg2NzIuMjE4NzVWNjcuMEg2NDkuMTU2MjVWNjAuMDYyNUg2NzAuNDM3NVY0OS40Mzc1SDY0OS4xNTYyNVY0Mi40Mzc1SDY3Mi4yMTg3NVYzMS40Mzc1SDYzNi4xNTYyNVpNNzExLjcxODc1IDc4Ljc1QzcyMy42MjUgNzguNzUgNzMyLjAzMTI1IDcxLjUgNzMzLjM0Mzc1IDYwLjVINzIwLjI1QzcxOS40Mzc1IDY0Ljg3NSA3MTYuNDM3NSA2Ny41IDcxMS45Njg3NSA2Ny41QzcwNS42MjUgNjcuNSA3MDIuMjE4NzUgNjIuODc1IDcwMi4yMTg3NSA1NC43NUM3MDIuMjE4NzUgNDYuNTkzNzUgNzA1LjY1NjI1IDQxLjkzNzUgNzExLjk2ODc1IDQxLjkzNzVDNzE2LjQzNzUgNDEuOTM3NSA3MTkuNDY4NzUgNDQuNTkzNzUgNzIwLjI1IDQ5LjBINzMzLjM0Mzc1QzczMi4wNjI1IDM4LjAgNzIzLjYyNSAzMC42ODc1IDcxMS43MTg3NSAzMC42ODc1QzY5OS4wIDMwLjY4NzUgNjg5LjA5Mzc1IDM5LjE4NzUgNjg5LjA5Mzc1IDU0Ljc1QzY4OS4wOTM3NSA3MC4xODc1IDY5OS4wIDc4Ljc1IDcxMS43MTg3NSA3OC43NVpNNzUxLjAzMTI1IDMxLjQzNzVINzM4LjAzMTI1Vjc4LjBINzUxLjAzMTI1Wk03NTUuNzgxMjUgNDIuNDM3NUg3NjkuMDMxMjVWNzguMEg3ODIuMDMxMjVWNDIuNDM3NUg3OTUuMjgxMjVWMzEuNDM3NUg3NTUuNzgxMjVaTTgxNC44NzUgNzguMEg4MjcuNDM3NVY2Mi4xMjVMODQ0LjI4MTI1IDMxLjQzNzVIODI5LjVMODIzLjIxODc1IDQ0LjVDODIyLjUzMTI1IDQ1Ljk2ODc1IDgyMS44NDM3NSA0Ny40Mzc1IDgyMS4yMTg3NSA0OC45Mzc1QzgyMC41MzEyNSA0Ny40Mzc1IDgxOS44NDM3NSA0NS45Njg3NSA4MTkuMDkzNzUgNDQuNUw4MTIuNDA2MjUgMzEuNDM3NUg3OTcuNTMxMjVMODE0Ljg3NSA2Mi4xMjVaIiBmaWxsPSIjMTAyNjNkIi8+CjxwYXRoIGQ9Ik0yNjYuNDE0MDYyNSAxMzQuNTE1NjI1QzI3NC41OTk2MDkzNzUgMTM0LjUxNTYyNSAyODAuMzc4OTA2MjUgMTI5LjUzMTI1IDI4MS4yODEyNSAxMjEuOTY4NzVIMjcyLjI3OTI5Njg3NUMyNzEuNzIwNzAzMTI1IDEyNC45NzY1NjI1IDI2OS42NTgyMDMxMjUgMTI2Ljc4MTI1IDI2Ni41ODU5Mzc1IDEyNi43ODEyNUMyNjIuMjI0NjA5Mzc1IDEyNi43ODEyNSAyNTkuODgyODEyNSAxMjMuNjAxNTYyNSAyNTkuODgyODEyNSAxMTguMDE1NjI1QzI1OS44ODI4MTI1IDExMi40MDgyMDMxMjUgMjYyLjI0NjA5Mzc1IDEwOS4yMDcwMzEyNSAyNjYuNTg1OTM3NSAxMDkuMjA3MDMxMjVDMjY5LjY1ODIwMzEyNSAxMDkuMjA3MDMxMjUgMjcxLjc0MjE4NzUgMTExLjAzMzIwMzEyNSAyNzIuMjc5Mjk2ODc1IDExNC4wNjI1SDI4MS4yODEyNUMyODAuNDAwMzkwNjI1IDEwNi41IDI3NC41OTk2MDkzNzUgMTAxLjQ3MjY1NjI1IDI2Ni40MTQwNjI1IDEwMS40NzI2NTYyNUMyNTcuNjY5OTIxODc1IDEwMS40NzI2NTYyNSAyNTAuODU5Mzc1IDEwNy4zMTY0MDYyNSAyNTAuODU5Mzc1IDExOC4wMTU2MjVDMjUwLjg1OTM3NSAxMjguNjI4OTA2MjUgMjU3LjY2OTkyMTg3NSAxMzQuNTE1NjI1IDI2Ni40MTQwNjI1IDEzNC41MTU2MjVaTTMzMi41NjMzMzcwNTM1NzE0NCAxMzQuMEgzNDIuMzM4NzI3Njc4NTcxNDRMMzQzLjkwNzA4NzA1MzU3MTQ0IDEyOC43MzYzMjgxMjVIMzU0LjYwNjMwNTgwMzU3MTQ0TDM1Ni4xMzE2OTY0Mjg1NzE0NCAxMzQuMEgzNjYuMTg2MzgzOTI4NTcxNDRMMzU1LjMzNjc3NDU1MzU3MTQ0IDEwMS45ODgyODEyNUgzNDMuMzA1NTI0NTUzNTcxNDRaTTM0NS45Njk1ODcwNTM1NzE0NCAxMjEuODYxMzI4MTI1IDM0Ni4wNTU1MjQ1NTM1NzE0NCAxMjEuNTgyMDMxMjVDMzQ3LjIxNTY4MDgwMzU3MTQ0IDExNy43MTQ4NDM3NSAzNDguMjg5ODk5NTUzNTcxNDQgMTEzLjk3NjU2MjUgMzQ5LjM0MjYzMzkyODU3MTQ0IDExMC4wODc4OTA2MjVDMzUwLjM3Mzg4MzkyODU3MTQ0IDExMy45NzY1NjI1IDM1MS40MjY2MTgzMDM1NzE0NCAxMTcuNzE0ODQzNzUgMzUyLjU0MzgwNTgwMzU3MTQ0IDEyMS41ODIwMzEyNUwzNTIuNjI5NzQzMzAzNTcxNDQgMTIxLjg2MTMyODEyNVpNNDE4LjM3MDgxNDczMjE0MjkgMTM0LjBINDI3LjMwODMxNDczMjE0MjlWMTIzLjk4ODI4MTI1SDQzMS4zMDQ0MDg0ODIxNDI5TDQzNi4wOTU0MjQxMDcxNDI5IDEzNC4wSDQ0NS4zOTgxNTg0ODIxNDI5TDQzOS41MzI5MjQxMDcxNDI5IDEyMi4wNTQ2ODc1QzQ0Mi42NDgxNTg0ODIxNDI5IDEyMC4yMDcwMzEyNSA0NDQuNDA5ODc3MjMyMTQyOSAxMTcuMTM0NzY1NjI1IDQ0NC40MDk4NzcyMzIxNDI5IDExMy4xNjAxNTYyNUM0NDQuNDA5ODc3MjMyMTQyOSAxMDYuMzA2NjQwNjI1IDQzOS42MTg4NjE2MDcxNDI5IDEwMS45ODgyODEyNSA0MzEuOTcwNDI0MTA3MTQyOSAxMDEuOTg4MjgxMjVINDE4LjM3MDgxNDczMjE0MjlaTTQyNy4zMDgzMTQ3MzIxNDI5IDExNy4wNzAzMTI1VjEwOS4yNUg0MzEuMzA0NDA4NDgyMTQyOUM0MzMuOTg5OTU1MzU3MTQyOSAxMDkuMjUgNDM1LjY4NzIyMDk4MjE0MjkgMTEwLjgxODM1OTM3NSA0MzUuNjg3MjIwOTgyMTQyOSAxMTMuMTYwMTU2MjVDNDM1LjY4NzIyMDk4MjE0MjkgMTE1LjUwMTk1MzEyNSA0MzMuOTg5OTU1MzU3MTQyOSAxMTcuMDcwMzEyNSA0MzEuMzA0NDA4NDgyMTQyOSAxMTcuMDcwMzEyNVpNNTExLjUyNTk0ODY2MDcxNDMzIDEzNC41MTU2MjVDNTIwLjIwNTYzNjE2MDcxNDMgMTM0LjUxNTYyNSA1MjUuMTY4NTI2Nzg1NzE0MyAxMzAuNjkxNDA2MjUgNTI1LjE2ODUyNjc4NTcxNDMgMTIzLjk4ODI4MTI1QzUyNS4xNjg1MjY3ODU3MTQzIDExOC44NzUgNTIyLjA1MzI5MjQxMDcxNDMgMTE2LjAzOTA2MjUgNTE0LjcwNTYzNjE2MDcxNDMgMTE0LjY4NTU0Njg3NUw1MTIuMTI3NTExMTYwNzE0MyAxMTQuMjEyODkwNjI1QzUwOC43OTc0MzMwMzU3MTQzMyAxMTMuNjExMzI4MTI1IDUwNy4zNTc5Nzk5MTA3MTQzMyAxMTIuNzk0OTIxODc1IDUwNy4zNTc5Nzk5MTA3MTQzMyAxMTEuMjY5NTMxMjVDNTA3LjM1Nzk3OTkxMDcxNDMzIDEwOS42NTgyMDMxMjUgNTA5LjExOTY5ODY2MDcxNDMzIDEwOC41MTk1MzEyNSA1MTEuNjMzMzcwNTM1NzE0MzMgMTA4LjUxOTUzMTI1QzUxNC4yOTc0MzMwMzU3MTQzIDEwOC41MTk1MzEyNSA1MTYuMDgwNjM2MTYwNzE0MyAxMDkuODk0NTMxMjUgNTE2LjI5NTQ3OTkxMDcxNDMgMTEyLjEyODkwNjI1SDUyNC41MDI1MTExNjA3MTQzQzUyNC4yODc2Njc0MTA3MTQzIDEwNS40MjU3ODEyNSA1MTkuNDUzNjgzMDM1NzE0MyAxMDEuNDcyNjU2MjUgNTExLjQ2MTQ5NTUzNTcxNDMzIDEwMS40NzI2NTYyNUM1MDMuNjg0MTUxNzg1NzE0MzMgMTAxLjQ3MjY1NjI1IDQ5OC4zNzc1MTExNjA3MTQzMyAxMDUuNjE5MTQwNjI1IDQ5OC4zNzc1MTExNjA3MTQzMyAxMTEuNjk5MjE4NzVDNDk4LjM3NzUxMTE2MDcxNDMzIDExNi40NDcyNjU2MjUgNTAxLjcyOTA3MzY2MDcxNDMzIDExOS43MzQzNzUgNTA3LjkxNjU3MzY2MDcxNDMzIDEyMC45MTYwMTU2MjVMNTExLjA5NjI2MTE2MDcxNDMzIDEyMS41MTc1NzgxMjVDNTE0LjcwNTYzNjE2MDcxNDMgMTIyLjIwNTA3ODEyNSA1MTYuMzM4NDQ4NjYwNzE0MyAxMjMuMTA3NDIxODc1IDUxNi4zMzg0NDg2NjA3MTQzIDEyNC42NTQyOTY4NzVDNTE2LjMzODQ0ODY2MDcxNDMgMTI2LjMzMDA3ODEyNSA1MTQuNDQ3ODIzNjYwNzE0MyAxMjcuNDY4NzUgNTExLjYzMzM3MDUzNTcxNDMzIDEyNy40Njg3NUM1MDguMzg5MjI5OTEwNzE0MzMgMTI3LjQ2ODc1IDUwNi4zNDgyMTQyODU3MTQzMyAxMjUuOTQzMzU5Mzc1IDUwNi4yMTkzMDgwMzU3MTQzMyAxMjMuMzQzNzVINDk3Ljc3NTk0ODY2MDcxNDMzQzQ5Ny43NzU5NDg2NjA3MTQzMyAxMzAuNTQxMDE1NjI1IDUwMi42NTI5MDE3ODU3MTQzMyAxMzQuNTE1NjI1IDUxMS41MjU5NDg2NjA3MTQzMyAxMzQuNTE1NjI1Wk01NzcuMDA5MjA3NTg5Mjg1OCAxMzQuMEg1ODYuNzg0NTk4MjE0Mjg1OEw1ODguMzUyOTU3NTg5Mjg1OCAxMjguNzM2MzI4MTI1SDU5OS4wNTIxNzYzMzkyODU4TDYwMC41Nzc1NjY5NjQyODU4IDEzNC4wSDYxMC42MzIyNTQ0NjQyODU4TDU5OS43ODI2NDUwODkyODU4IDEwMS45ODgyODEyNUg1ODcuNzUxMzk1MDg5Mjg1OFpNNTkwLjQxNTQ1NzU4OTI4NTggMTIxLjg2MTMyODEyNSA1OTAuNTAxMzk1MDg5Mjg1OCAxMjEuNTgyMDMxMjVDNTkxLjY2MTU1MTMzOTI4NTggMTE3LjcxNDg0Mzc1IDU5Mi43MzU3NzAwODkyODU4IDExMy45NzY1NjI1IDU5My43ODg1MDQ0NjQyODU4IDExMC4wODc4OTA2MjVDNTk0LjgxOTc1NDQ2NDI4NTggMTEzLjk3NjU2MjUgNTk1Ljg3MjQ4ODgzOTI4NTggMTE3LjcxNDg0Mzc1IDU5Ni45ODk2NzYzMzkyODU4IDEyMS41ODIwMzEyNUw1OTcuMDc1NjEzODM5Mjg1OCAxMjEuODYxMzI4MTI1Wk02NjIuODE2Njg1MjY3ODU3MiAxMzQuMEg2ODUuNTQ3MTU0MDE3ODU3MlYxMjYuNDM3NUg2NzEuNzU0MTg1MjY3ODU3MlYxMDEuOTg4MjgxMjVINjYyLjgxNjY4NTI2Nzg1NzJaTTczOC41OTA5NTk4MjE0Mjg3IDEzNC4wSDc2My4zODM5Mjg1NzE0Mjg3VjEyNi40Mzc1SDc0Ny41Mjg0NTk4MjE0Mjg3VjEyMS42Njc5Njg3NUg3NjIuMTU5MzE5MTk2NDI4N1YxMTQuMzYzMjgxMjVINzQ3LjUyODQ1OTgyMTQyODdWMTA5LjU1MDc4MTI1SDc2My4zODM5Mjg1NzE0Mjg3VjEwMS45ODgyODEyNUg3MzguNTkwOTU5ODIxNDI4N1pNODMwLjI2MzY3MTg3NTAwMDEgMTM0LjUxNTYyNUM4MzguOTQzMzU5Mzc1MDAwMSAxMzQuNTE1NjI1IDg0My45MDYyNTAwMDAwMDAxIDEzMC42OTE0MDYyNSA4NDMuOTA2MjUwMDAwMDAwMSAxMjMuOTg4MjgxMjVDODQzLjkwNjI1MDAwMDAwMDEgMTE4Ljg3NSA4NDAuNzkxMDE1NjI1MDAwMSAxMTYuMDM5MDYyNSA4MzMuNDQzMzU5Mzc1MDAwMSAxMTQuNjg1NTQ2ODc1TDgzMC44NjUyMzQzNzUwMDAxIDExNC4yMTI4OTA2MjVDODI3LjUzNTE1NjI1MDAwMDEgMTEzLjYxMTMyODEyNSA4MjYuMDk1NzAzMTI1MDAwMSAxMTIuNzk0OTIxODc1IDgyNi4wOTU3MDMxMjUwMDAxIDExMS4yNjk1MzEyNUM4MjYuMDk1NzAzMTI1MDAwMSAxMDkuNjU4MjAzMTI1IDgyNy44NTc0MjE4NzUwMDAxIDEwOC41MTk1MzEyNSA4MzAuMzcxMDkzNzUwMDAwMSAxMDguNTE5NTMxMjVDODMzLjAzNTE1NjI1MDAwMDEgMTA4LjUxOTUzMTI1IDgzNC44MTgzNTkzNzUwMDAxIDEwOS44OTQ1MzEyNSA4MzUuMDMzMjAzMTI1MDAwMSAxMTIuMTI4OTA2MjVIODQzLjI0MDIzNDM3NTAwMDFDODQzLjAyNTM5MDYyNTAwMDEgMTA1LjQyNTc4MTI1IDgzOC4xOTE0MDYyNTAwMDAxIDEwMS40NzI2NTYyNSA4MzAuMTk5MjE4NzUwMDAwMSAxMDEuNDcyNjU2MjVDODIyLjQyMTg3NTAwMDAwMDEgMTAxLjQ3MjY1NjI1IDgxNy4xMTUyMzQzNzUwMDAxIDEwNS42MTkxNDA2MjUgODE3LjExNTIzNDM3NTAwMDEgMTExLjY5OTIxODc1QzgxNy4xMTUyMzQzNzUwMDAxIDExNi40NDcyNjU2MjUgODIwLjQ2Njc5Njg3NTAwMDEgMTE5LjczNDM3NSA4MjYuNjU0Mjk2ODc1MDAwMSAxMjAuOTE2MDE1NjI1TDgyOS44MzM5ODQzNzUwMDAxIDEyMS41MTc1NzgxMjVDODMzLjQ0MzM1OTM3NTAwMDEgMTIyLjIwNTA3ODEyNSA4MzUuMDc2MTcxODc1MDAwMSAxMjMuMTA3NDIxODc1IDgzNS4wNzYxNzE4NzUwMDAxIDEyNC42NTQyOTY4NzVDODM1LjA3NjE3MTg3NTAwMDEgMTI2LjMzMDA3ODEyNSA4MzMuMTg1NTQ2ODc1MDAwMSAxMjcuNDY4NzUgODMwLjM3MTA5Mzc1MDAwMDEgMTI3LjQ2ODc1QzgyNy4xMjY5NTMxMjUwMDAxIDEyNy40Njg3NSA4MjUuMDg1OTM3NTAwMDAwMSAxMjUuOTQzMzU5Mzc1IDgyNC45NTcwMzEyNTAwMDAxIDEyMy4zNDM3NUg4MTYuNTEzNjcxODc1MDAwMUM4MTYuNTEzNjcxODc1MDAwMSAxMzAuNTQxMDE1NjI1IDgyMS4zOTA2MjUwMDAwMDAxIDEzNC41MTU2MjUgODMwLjI2MzY3MTg3NTAwMDEgMTM0LjUxNTYyNVoiIGZpbGw9IiNmMDhhMWMiLz4KPC9zdmc+" alt="East of the City Carsales">
+<form id="f" novalidate>
+  <h1>Test drive details</h1>
+  <p class="lead">Takes about two minutes. Have your driver’s licence ready before you head out on your test drive.</p>
+
+  <div class="stamp">Date and time: <b id="now"></b></div>
+
+  <fieldset><legend>About you</legend>
+    <label for="name">Full name (as on licence)</label>
+    <input id="name" type="text" autocomplete="name" required>
+    <label for="phone">Phone number</label>
+    <input id="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+    <label for="addr">Residential address</label>
+    <input id="addr" type="text" autocomplete="street-address" required>
+    <label for="dob">Date of birth</label>
+    <input id="dob" type="date" autocomplete="bday" required>
+    <label for="lic">Driver’s licence number</label>
+    <input id="lic" type="text" inputmode="text" autocomplete="off" required>
+  </fieldset>
+
+  <fieldset><legend>Vehicle</legend>
+    <label for="veh">Registration or stock number</label>
+    <input id="veh" type="text" autocapitalize="characters" autocomplete="off" required>
+  </fieldset>
+
+  <fieldset><legend>Licence photos</legend>
+    <label class="file" for="front"><span id="ft">Take or choose a photo of the <b>front</b></span>
+      <input id="front" type="file" accept="image/*" capture="environment"><img id="fp" alt="" hidden></label>
+    <div style="height:12px"></div>
+    <label class="file" for="back"><span id="bt">Take or choose a photo of the <b>back</b></span>
+      <input id="back" type="file" accept="image/*" capture="environment"><img id="bp" alt="" hidden></label>
+  </fieldset>
+
+  <fieldset><legend>Signature</legend>
+    <canvas id="sig" tabindex="0" aria-label="Signature pad: sign with finger or mouse"></canvas>
+    <div class="row"><span class="hint">Sign inside the box.</span><button type="button" id="clr">Clear</button></div>
+  </fieldset>
+
+  <label class="consent"><input id="ok" type="checkbox">
+    <span>I confirm these details are correct and I agree to them being collected and stored for this test drive. <!-- Replace with your business name / privacy policy link --></span></label>
+
+  <p id="msg" role="alert"></p>
+  <button class="go" id="send" type="submit">Submit details</button>
+</form>
+<div id="done"><h1>Thanks, you’re done</h1><p class="lead">Your test drive details have been sent.</p>
+  <div class="panel" style="text-align:left"><b>Would you like finance pre-approval?</b><p class="hint">A few quick questions, about a minute.</p>
+  <button class="go" id="finBtn2" type="button" style="margin-top:10px">Yes, click here</button></div></div>
+<section id="fin">
+  <h1>Finance pre-approval</h1>
+  <p class="lead" id="finHello"></p>
+  <div class="panel">
+    <div class="q"><p class="qt">Are you a home owner?</p><div class="choices" data-name="home" data-opts="Yes|No"></div></div>
+    <div class="q"><p class="qt">Are you currently working?</p><div class="choices" data-name="working" data-opts="Yes|No"></div></div>
+    <div class="q" id="qjob" style="display:none"><p class="qt">Have you been at your job for longer than 6 months?</p><div class="choices" data-name="job6" data-opts="Yes|No"></div></div>
+    <div class="q" id="qcred" style="display:none"><p class="qt">What credit have you had in the past?</p><div class="choices" data-name="credit" data-type="checkbox" data-opts="Mortgage|Car loan|Credit card|Personal loan|None of these"></div><p class="hint">Tap all that apply.</p></div>
+    <div class="q"><p class="qt">What’s your credit like?</p><div class="choices" data-name="rating" data-opts="Perfect|Good|Okay|Not so good|Don’t know"></div></div>
+    <div class="q" style="margin:0"><label class="qt" for="ctime">What time today suits you best for one of our people to run you through your options?</label><input id="ctime" type="time" required><p class="hint">Today, Melbourne time.</p></div>
+  </div>
+  <p class="hint">Your answers help our team work out which options may suit you. This isn’t a credit application.</p>
+  <p id="fmsg" role="alert"></p>
+  <button class="go" id="fsend" type="button">Send my finance request</button>
+</section>
+<div id="fdone"><h1>Thanks, we’ll call you</h1><p class="lead">One of our team will call <b id="callPh"></b> around <b id="callAt"></b> today to run you through your options.</p></div>
+</main>
+
+<script>
+// Paste your Apps Script web app URL here (see setup steps)
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwJ8mlxk7M9g0I3GiR931vPFOfUsE9uA--sBz3uuvb8df0gy2_qNTO94VX19B5QHybI2A/exec";
+const $ = id => document.getElementById(id);
+const photos = {front:null, back:null};
+
+// Live date and time (device clock, shown in Melbourne time)
+const fmt=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Melbourne",weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true});
+const tick=()=>{$("now").textContent=fmt.format(new Date());};tick();setInterval(tick,15000);
+
+// Resize photos so uploads stay small and quick on mobile data
+function shrink(file){return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file), img=new Image();
+  img.onload=()=>{const m=1500,s=Math.min(1,m/Math.max(img.width,img.height));
+    const c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    res(c.toDataURL("image/jpeg",0.78));};
+  img.onerror=()=>rej(new Error("Could not read that image"));img.src=url;});}
+
+["front","back"].forEach(k=>{
+  $(k).addEventListener("change",async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    try{photos[k]=await shrink(f);const p=$(k==="front"?"fp":"bp");p.src=photos[k];p.hidden=false;
+      $(k==="front"?"ft":"bt").textContent="Photo added. Tap to retake.";}
+    catch(err){$("msg").textContent=err.message;}
+  });
+});
+
+// Signature pad
+const cv=$("sig"),ctx=cv.getContext("2d");let drawing=false,signed=false;
+function fit(){const r=window.devicePixelRatio||1,b=cv.getBoundingClientRect();
+  cv.width=b.width*r;cv.height=b.height*r;ctx.scale(r,r);ctx.lineWidth=2.2;ctx.lineCap="round";ctx.strokeStyle="#111";signed=false;}
+fit();
+const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.addEventListener("pointerdown",e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);ctx.beginPath();ctx.moveTo(x,y);});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;const[x,y]=pt(e);ctx.lineTo(x,y);ctx.stroke();signed=true;});
+["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>drawing=false));
+$("clr").onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);signed=false;};
+
+const PREVIEW=location.hash==="#preview"; // add #preview to the page address to try the finance questions without sending anything
+const post=o=>PREVIEW?Promise.resolve():fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});
+const ref="TD-"+Math.random().toString(36).slice(2,8).toUpperCase();
+const show=v=>{["f","done","fin","fdone"].forEach(k=>$(k).style.display=k===v?"block":"none");window.scrollTo(0,0);};
+let drive=null; // test drive details, kept in memory for the finance step
+const busy=on=>{$("send").disabled=on;$("send").textContent=on?"Sending…":"Submit details";};
+
+async function submitDrive(){
+  const msg=$("msg");msg.textContent="";
+  for(const id of ["name","phone","addr","dob","lic","veh"]){if(!$(id).value.trim()){$(id).focus();msg.textContent="Please fill in every field.";return false;}}
+  if(!photos.front||!photos.back){msg.textContent="Please add both licence photos.";return false;}
+  if(!signed){msg.textContent="Please sign in the box.";return false;}
+  if(!$("ok").checked){msg.textContent="Please tick the confirmation box.";return false;}
+  if(ENDPOINT.includes("PASTE_")){msg.textContent="Setup needed: paste your Google web app URL into the ENDPOINT line in index.html.";return false;}
+  if(location.protocol==="file:"){msg.textContent="Setup needed: open this page from its hosted web address (e.g. Netlify), not from a file on your computer.";return false;}
+  busy(true);
+  const body={kind:"drive",ref,name:$("name").value.trim(),phone:$("phone").value.trim(),address:$("addr").value.trim(),dob:$("dob").value,
+    licence:$("lic").value.trim(),vehicle:$("veh").value.trim().toUpperCase(),
+    front:photos.front,back:photos.back,signature:cv.toDataURL("image/png")};
+  try{await post(body);drive=body;busy(false);return true;}
+  catch(err){console.error(err);msg.textContent="Couldn’t send. Check your connection and try again.";busy(false);return false;}
+}
+const openFinance=()=>{$("finHello").textContent="Thanks "+drive.name.split(" ")[0]+". We already have your details from the test drive, so there are just a few quick questions.";show("fin");};
+$("f").addEventListener("submit",async e=>{e.preventDefault();if(await submitDrive())show("done");});
+$("finBtn2").addEventListener("click",openFinance);
+
+// Finance questions
+document.querySelectorAll(".choices").forEach(c=>{const t=c.dataset.type||"radio";
+  c.innerHTML=c.dataset.opts.split("|").map(o=>`<label class="chip"><input type="${t}" name="${c.dataset.name}" value="${o}"><span>${o}</span></label>`).join("");});
+const val=n=>{const c=document.querySelector('#fin input[name="'+n+'"]:checked');return c?c.value:"";};
+const all=n=>[...document.querySelectorAll('#fin input[name="'+n+'"]:checked')].map(i=>i.value);
+$("fin").addEventListener("change",e=>{
+  const i=e.target;
+  if(i.name==="credit"){const none=i.value==="None of these";
+    document.querySelectorAll('#fin input[name="credit"]').forEach(o=>{if(o!==i&&(none||o.value==="None of these"))o.checked=false;});}
+  const w=val("working"),j=val("job6");
+  $("qjob").style.display=w==="Yes"?"block":"none";
+  $("qcred").style.display=(w==="Yes"&&j==="Yes")?"block":"none";
+});
+const to12=t=>{const[h,m]=t.split(":").map(Number);return((h%12)||12)+":"+String(m).padStart(2,"0")+" "+(h<12?"am":"pm");};
+$("fsend").addEventListener("click",async()=>{
+  const m=$("fmsg");m.textContent="";
+  const w=val("working"),j=val("job6"),hist=all("credit"),t=$("ctime").value;
+  const need=!val("home")?"are you a home owner?":!w?"are you currently working?":(w==="Yes"&&!j)?"have you been at your job for longer than 6 months?":
+    (w==="Yes"&&j==="Yes"&&!hist.length)?"what credit have you had in the past?":!val("rating")?"what’s your credit like?":!t?"what time today suits you best?":"";
+  if(need){m.textContent="Please answer: "+need;return;}
+  const nowT=new Intl.DateTimeFormat("en-GB",{timeZone:"Australia/Melbourne",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+  if(t<nowT){m.textContent="That time has passed. Please pick a later time today.";return;}
+  const b=$("fsend");b.disabled=true;b.textContent="Sending…";
+  const {front,back,signature,...info}=drive;
+  try{
+    await post({...info,kind:"finance",home:val("home"),working:w,job6:w==="Yes"?j:"N/A",
+      credit:(w==="Yes"&&j==="Yes")?hist.join(", "):"N/A",rating:val("rating"),callTime:to12(t)});
+    $("callPh").textContent=drive.phone;$("callAt").textContent=to12(t);show("fdone");
+  }catch(err){m.textContent="Couldn’t send. Check your connection and try again.";b.disabled=false;b.textContent="Send my finance request";}
+});
+if(PREVIEW){drive={name:"Test Customer",phone:"0400 000 000"};openFinance();
+  $("finHello").textContent="PREVIEW MODE: nothing is sent or saved. "+$("finHello").textContent;}
+</script>
+</body>
+</html>
